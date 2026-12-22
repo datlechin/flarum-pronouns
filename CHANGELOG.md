@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Users with the "Edit users" permission can change a user's pronouns in the Edit User dialog.
+- Users with the "Edit user attributes" permission can change a user's pronouns in the Edit User dialog.
 
 ### Changed
 

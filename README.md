@@ -10,7 +10,7 @@ A [Flarum](https://flarum.org) extension. Add pronouns to user profiles and user
 
 - Users set their pronouns in their account settings, up to 20 characters.
 - Pronouns are shown on the user card and the profile page.
-- Users with the "Edit users" permission can change a user's pronouns in the Edit User dialog.
+- Users with the "Edit user attributes" permission can change a user's pronouns in the Edit User dialog.
 
 ![Change Pronouns dialog](screenshots/modal.png)
 
