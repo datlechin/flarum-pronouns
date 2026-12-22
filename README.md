@@ -1,15 +1,22 @@
 # Personal Pronouns
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-pronouns.svg)](https://packagist.org/packages/datlechin/flarum-pronouns) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-pronouns.svg)](https://packagist.org/packages/datlechin/flarum-pronouns)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-pronouns.svg)](https://packagist.org/packages/datlechin/flarum-pronouns) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-pronouns.svg)](https://packagist.org/packages/datlechin/flarum-pronouns) [![Sponsor](https://img.shields.io/github/sponsors/datlechin?logo=githubsponsors&label=Sponsor)](https://github.com/sponsors/datlechin)
 
-A [Flarum](http://flarum.org) extension, based `shriker/flarum-pronouns`. Add pronouns to user profiles and user cards.
+A [Flarum](https://flarum.org) extension. Add pronouns to user profiles and user cards. Based on [shriker/flarum-pronouns](https://github.com/shriker/flarum-pronouns).
 
-![](https://github.com/datlechin/static/blob/main/datlechin-flarum-pronouns.png?raw=true)
-![](https://github.com/datlechin/static/blob/main/datlechin-flarum-pronouns-1.png?raw=true)
+![User card](screenshots/user-card.png)
+
+## Features
+
+- Users set their pronouns in their account settings, up to 20 characters.
+- Pronouns are shown on the user card and the profile page.
+- Users with the "Edit user attributes" permission can change a user's pronouns in the Edit User dialog.
+
+![Change Pronouns dialog](screenshots/modal.png)
 
 ## Installation
 
-Install with composer:
+Requires Flarum 2.0.
 
 ```sh
 composer require datlechin/flarum-pronouns:"*"
@@ -22,6 +29,13 @@ composer update datlechin/flarum-pronouns:"*"
 php flarum migrate
 php flarum cache:clear
 ```
+
+## Settings
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| Pronouns prefix | Empty | Text shown before the pronouns. |
+| Pronouns icon | Off | Shows an icon instead of the prefix. |
 
 ## Links
 
