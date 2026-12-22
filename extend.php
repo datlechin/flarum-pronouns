@@ -11,28 +11,23 @@
 
 namespace Datlechin\Pronouns;
 
-use Datlechin\Pronouns\Listeners\SavePronounsToDatabase;
-use Flarum\Api\Serializer\UserSerializer;
+use Datlechin\Pronouns\Api\UserResourceFields;
+use Flarum\Api\Resource\UserResource;
 use Flarum\Extend;
-use Flarum\User\Event\Saving;
 
 return [
     (new Extend\Frontend('forum'))
-        ->js(__DIR__ . '/js/dist/forum.js')
-        ->css(__DIR__ . '/less/forum.less'),
+        ->js(__DIR__.'/js/dist/forum.js'),
 
     (new Extend\Frontend('admin'))
-        ->js(__DIR__ . '/js/dist/admin.js'),
+        ->js(__DIR__.'/js/dist/admin.js'),
 
-    new Extend\Locales(__DIR__ . '/locale'),
+    new Extend\Locales(__DIR__.'/locale'),
 
-    (new Extend\Event())
-        ->listen(Saving::class, SavePronounsToDatabase::class),
-
-    (new Extend\ApiSerializer(UserSerializer::class))
-        ->attributes(Listeners\AddUserPronounsAttribute::class),
+    (new Extend\ApiResource(UserResource::class))
+        ->fields(UserResourceFields::class),
 
     (new Extend\Settings())
-        ->serializeToForum('pronounsPrefix', 'datlechin-pronouns.pronouns_prefix', null)
-        ->serializeToForum('pronounsIcon', 'datlechin-pronouns.icon', 'boolval')
+        ->serializeToForum('pronounsPrefix', 'datlechin-pronouns.pronouns_prefix')
+        ->serializeToForum('pronounsIcon', 'datlechin-pronouns.icon', 'boolval'),
 ];
