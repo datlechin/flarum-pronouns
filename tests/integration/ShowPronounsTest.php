@@ -65,8 +65,15 @@ class ShowPronounsTest extends TestCase
     #[Test]
     public function settings_are_sent_to_the_forum(): void
     {
-        $this->setting('datlechin-pronouns.pronouns_prefix', 'Pronouns:');
-        $this->setting('datlechin-pronouns.icon', '1');
+        $response = $this->send($this->request('POST', '/api/settings', [
+            'authenticatedAs' => 1,
+            'json' => [
+                'datlechin-pronouns.pronouns_prefix' => 'Pronouns:',
+                'datlechin-pronouns.icon' => true,
+            ],
+        ]));
+
+        $this->assertSame(204, $response->getStatusCode(), (string) $response->getBody());
 
         $response = $this->send($this->request('GET', '/api'));
         $attributes = json_decode((string) $response->getBody(), true)['data']['attributes'];
